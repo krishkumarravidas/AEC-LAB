@@ -175,3 +175,29 @@ Data: 1200 requests, 27 failed so p = 27/1200 = 0.0225. 36 alerts in 12 interval
 - p=0.8 is just assumed, in a real outage retries are not independent so it can be wrong
 
 ---
+
+## Lab Program 8 - Continuous Distributions and Central Limit Theorem
+
+File: `lab8/AEC Class 8.ipynb` (Google Colab notebook, uses NumPy, SciPy and Matplotlib)
+
+**Normal distribution and the 68-95-99.7 rule** (standard normal Z ~ N(0, 1))
+- P(-1 < Z < 1) ≈ 0.6827
+- P(-2 < Z < 2) ≈ 0.9545
+- P(-3 < Z < 3) ≈ 0.9973
+
+**Z-score standardization** (exam scores, μ = 70, σ = 10, `Z = (X - μ) / σ`)
+
+| Score | Z | Percentile |
+|-------|---|------------|
+| 60 | -1.00 | 15.9% |
+| 70 | 0.00 | 50.0% |
+| 80 | 1.00 | 84.1% |
+| 90 | 2.00 | 97.7% |
+
+**Exponential distribution** (λ = 1)
+- Mean = 1/λ = 1, Variance = 1/λ² = 1
+- Memoryless property: P(X > 3 | X > 1) = P(X > 2) = e^(-2) ≈ 0.135335
+
+**Central Limit Theorem**
+- Takes 3000 samples of size n = 5, 30, 100 and 500 from Exp(1) and plots a histogram of the sample means.
+- Even though Exp(1) is heavily right-skewed, the sample means look more and more like a normal curve as n grows, centred at 1 and getting narrower (spread ≈ 1/√n).

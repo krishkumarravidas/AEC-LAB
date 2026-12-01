@@ -176,7 +176,7 @@ Data: 1200 requests, 27 failed so p = 27/1200 = 0.0225. 36 alerts in 12 interval
 
 ---
 
-## Lab Program 8 - Continuous Distributions and Central Limit Theorem
+## Lab Program 3 - Continuous Distributions and Central Limit Theorem
 
 File: `lab8/AEC Class 8.ipynb` (Google Colab notebook, uses NumPy, SciPy and Matplotlib)
 

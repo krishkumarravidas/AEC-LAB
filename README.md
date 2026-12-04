@@ -201,3 +201,61 @@ File: `lab8/AEC Class 8.ipynb` (Google Colab notebook, uses NumPy, SciPy and Mat
 **Central Limit Theorem**
 - Takes 3000 samples of size n = 5, 30, 100 and 500 from Exp(1) and plots a histogram of the sample means.
 - Even though Exp(1) is heavily right-skewed, the sample means look more and more like a normal curve as n grows, centred at 1 and getting narrower (spread ≈ 1/√n).
+
+---
+
+## Lab 9 - Curve Fitting, Correlation and Regression
+
+### Lab Program 4 - Curve Fitting by Method of Least Squares
+
+File: `lab9/Lab_Pgm_4.ipynb` (uses NumPy and Matplotlib)
+
+Fitted four types of curves to generated noisy data (seed 42) and measured goodness of fit with R².
+
+| Fit | Model | Method |
+|-----|-------|--------|
+| Linear | `y = ax + b` | Normal equations |
+| Quadratic | `y = ax² + bx + c` | `np.polyfit` with degree 2 |
+| Exponential | `y = a·e^(bx)` | Linearized as `ln y = ln a + bx` |
+| Power | `y = a·x^b` | Linearized as `ln y = ln a + b ln x` |
+
+All four fits are plotted in a 2×2 grid with their R² values.
+
+### Lab Program 5 - Correlation Analysis and Lines of Regression
+
+File: `lab9/Lab_Pgm_5.ipynb` (uses NumPy, SciPy and Matplotlib)
+
+**Study hours vs exam marks** (10 observations)
+- Pearson r ≈ 0.9988, calculated manually and checked with SciPy
+- Y on X: `y = 4.6703x + 36.4066`
+- X on Y: `x = 0.2136y - 7.7600`
+- `r² = byx × bxy` ≈ 0.9977
+- Predicted marks for 7.5 study hours ≈ 71.43
+
+**Spearman rank correlation** (ranks given by two judges): ρ ≈ 0.8424
+
+Plots: both regression lines, residual plot and rank plot.
+
+---
+
+## Lab 10 - EV Range Prediction
+
+### Lab Program 5 - Predicting Electric Vehicle (EV) Range Using Linear Regression
+
+File: `lab10/Lab_Pgm_5_Lab_Exercise.ipynb` (uses NumPy, SciPy, Matplotlib and scikit-learn)
+
+X = battery charge (%), Y = driving range (km), 10 observations.
+
+| Task | Result |
+|------|--------|
+| Pearson r | 0.999563 |
+| Spearman ρ | 1.000000 |
+| Regression equation | `Range = 3.0224 × Charge - 0.9333` |
+| Predicted range at 75% charge | 225.75 km |
+| MSE | 6.5952 |
+| RMSE | 2.5681 km |
+| R² score | 0.999126 |
+
+Plots: actual data with the regression line, and a residual plot.
+
+**Inference:** driving range increases almost perfectly linearly with battery charge. About 99.91% of the variation in range is explained by charge.

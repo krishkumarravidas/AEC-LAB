@@ -3,8 +3,8 @@
 Lab programs and case studies for the SDAV Lab (Sem 3, undergraduate AIML).
 
 **Name:** Krish Kumar Ravi Das  
-**Roll number:** 1BY26AI418 
-**Guide:** Sanjay M
+**Roll number:** 1BY26AI418  
+**Faculty in-charge:** Sanjay M
 
 ## Contents
 
@@ -16,7 +16,7 @@ Lab programs and case studies for the SDAV Lab (Sem 3, undergraduate AIML).
 | [`lab6`](lab6), [`lab7`](lab7), [`lab8`](lab8) | Program 3: continuous distributions and Central Limit Theorem |
 | [`lab9`](lab9) | Programs 4 and 5: curve fitting, correlation and regression |
 | [`lab10`](lab10) | Program 5 lab exercise: EV range prediction |
-| [`Lab11`](Lab11) | Program 7: t-tests and Chi-square tests |
+| [`Lab11`](Lab11) | Programs 7 and 8: t-tests, Chi-square tests and time series analysis |
 | [`Case Studies`](Case%20Studies) | OE1 spam detection, OE4 student performance, OE5 stock market |
 | [`datasets`](datasets) | Data files for the case studies |
 
@@ -255,9 +255,9 @@ Plots: actual data with the regression line, and a residual plot.
 
 ---
 
-## Lab 11 - Student's t-Test and Chi-Square Test
+## Lab 11 - Hypothesis Tests and Time Series Analysis
 
-### Lab Program 7
+### Lab Program 7 - Student's t-Test and Chi-Square Test
 
 File: `Lab11/Lab_Pgm_7.ipynb` (uses NumPy, SciPy, Pandas and Matplotlib)
 
@@ -270,6 +270,35 @@ All tests use α = 0.05.
 | Paired t-test (mean difference -7.1) | t = -22.5780 | < 0.0001 | Reject H0 |
 | Chi-square goodness of fit (dice fairness) | χ² = 5.1600 | 0.3967 | Fail to reject H0 |
 | Chi-square test of independence (Cramer's V = 0.2252) | χ² = 20.2800 | < 0.0001 | Reject H0 |
+
+### Lab Program 8 - Time Series Analysis: Decomposition, Smoothing and ARIMA
+
+File: `Lab11/Lab_Pgm_8.ipynb` (uses NumPy, Pandas, Matplotlib and statsmodels)
+
+Data: 72 months of generated (synthetic) data from January 2018 with a trend, a yearly seasonal pattern and random noise (seed 42).
+
+**Decomposition (additive):** the trend rises from 106.23 to 152.61, the lowest seasonal effect is -20.69 and the residual standard deviation is 3.7521.
+
+**Stationarity (ADF test)**
+
+| Series | ADF statistic | p-value | Result |
+|--------|---------------|---------|--------|
+| Original | 1.5265 | 0.9976 | Not stationary |
+| First difference | -8.6544 | < 0.0001 | Stationary |
+
+**Smoothing and forecasting**
+
+| Method | RMSE |
+|--------|------|
+| Moving average (3 months) | 7.8077 |
+| Moving average (6 months) | 14.5240 |
+| Moving average (12 months) | 14.5975 |
+| Holt-Winters additive | 4.0972 |
+| Seasonal ARIMA(1,1,1)(1,1,1,12), last 12 months held out | 4.4580 (MAPE 2.48%) |
+
+The ARIMA error is measured on unseen months and the others on fitted values, so they are not directly comparable.
+
+Plots: decomposition, ACF and PACF, and the ARIMA forecast.
 
 ---
 
